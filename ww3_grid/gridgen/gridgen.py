@@ -1664,11 +1664,11 @@ def writeNCsmc(smcobj, writedir='.', filename=None):
         ncvar.comment = 'cell depths, normalised land factors and tier markers (1,-1)'
         ncvar[:,:] = smcobj.celldepths[:,:]
 
-        ncvar = outf.createVariable('grid_name',np.str)
+        ncvar = outf.createVariable('grid_name',str)
         ncvar.long_name = 'grid name'
         ncvar[0] = smcobj.name
 
-        ncvar = outf.createVariable('label',np.str)
+        ncvar = outf.createVariable('label',str)
         ncvar.long_name = 'grid label'
         ncvar[0] = smcobj.label
 

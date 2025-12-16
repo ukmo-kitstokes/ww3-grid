@@ -202,7 +202,7 @@ def pltProps(Wrkdir, ModlName, Cel_file='ww3Cels.dat',
 
     # Read in cell concentration data files from a list file
     hdr, cnfiles = readtext(Flsdir+'/cfiles.txt')
-    cfiles = cnfiles.astype(np.str).reshape(len(cnfiles))
+    cfiles = cnfiles.astype(str).reshape(len(cnfiles))
 
     # loop over available files 
     for nn in range(0,len(cnfiles),1):
