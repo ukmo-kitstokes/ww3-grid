@@ -42,7 +42,6 @@
 #==================================================================================
 
 import matplotlib.pyplot as plt
-import numpy as np
 import configparser as cfg
 import sys
 
@@ -88,7 +87,7 @@ def readConfigMark(config, procname):
             if config.has_option(proc,'markertype'):
                 mrkinfo['markertype'] = config.get(proc,'markertype')
             if config.has_option(proc,'depthlim'):
-                mrkinfo['depthlim'] = np.float(config.get(proc,'depthlim'))
+                mrkinfo['depthlim'] = float(config.get(proc,'depthlim'))
 
         # mark cells for a specific region (and depth)
         if config.get(proc,'action').lower() == 'markregion':
@@ -114,11 +113,11 @@ def readConfigMark(config, procname):
                 mrkinfo['markertype'] = config.get(proc,'markertype')
             if config.has_option(proc,'extents'):
                 extentstr = config.get(proc,'extents').split(',')
-                mrkinfo['extents'] = [np.float(extentstr[0]), np.float(extentstr[1]),
-                                      np.float(extentstr[2]), np.float(extentstr[3])]
+                mrkinfo['extents'] = [float(extentstr[0]), float(extentstr[1]),
+                                      float(extentstr[2]), float(extentstr[3])]
             if config.has_option(proc,'depthlim'):
                 if config.get(proc,'depthlim').lower() != 'none':
-                    mrkinfo['depthlim'] = np.float(config.get(proc,'depthlim'))
+                    mrkinfo['depthlim'] = float(config.get(proc,'depthlim'))
 
         # unmark tier cells (set to wet/dry) for a specific region
         if config.get(proc,'action').lower() == 'unmark':
@@ -146,8 +145,8 @@ def readConfigMark(config, procname):
                 mrkinfo['markertype'] = config.get(proc,'markertype')
             if config.has_option(proc,'extents'):
                 extentstr = config.get(proc,'extents').split(',')
-                mrkinfo['extents'] = [np.float(extentstr[0]), np.float(extentstr[1]),
-                                      np.float(extentstr[2]), np.float(extentstr[3])]
+                mrkinfo['extents'] = [float(extentstr[0]), float(extentstr[1]),
+                                      float(extentstr[2]), float(extentstr[3])]
             if config.has_option(proc,'osbox'):
                 print(config.get(proc,'osbox'))
                 if config.get(proc,'osbox').lower() == 'true':
@@ -197,24 +196,24 @@ def readConfig(procname, cfgfile):
             cfginfo['bathyfile'] = config.get(procname,'bathyfile')
         if config.has_option(procname,'extents'):
             extentstr = config.get(procname,'extents').split(',')
-            cfginfo['extents'] = [np.float(extentstr[0]), np.float(extentstr[1]),
-                                  np.float(extentstr[2]), np.float(extentstr[3])]
+            cfginfo['extents'] = [float(extentstr[0]), float(extentstr[1]),
+                                  float(extentstr[2]), float(extentstr[3])]
         if config.has_option(procname,'dx'):
-            cfginfo['dx'] = np.float(config.get(procname,'dx'))
+            cfginfo['dx'] = float(config.get(procname,'dx'))
         if config.has_option(procname,'dy'):
-            cfginfo['dy'] = np.float(config.get(procname,'dy'))
+            cfginfo['dy'] = float(config.get(procname,'dy'))
         if config.has_option(procname,'mindepth'):
             if config.get(procname,'mindepth').lower() != 'none':
-                cfginfo['mindepth'] = np.float(config.get(procname,'mindepth'))
+                cfginfo['mindepth'] = float(config.get(procname,'mindepth'))
         if config.has_option(procname,'drydepthlim'):
             if config.get(procname,'drydepthlim').lower() != 'none':
-                cfginfo['drydepthlim'] = np.float(config.get(procname,'drydepthlim'))
+                cfginfo['drydepthlim'] = float(config.get(procname,'drydepthlim'))
         if config.has_option(procname,'drypcmin'):
             if config.get(procname,'drypcmin').lower() != 'none':
-                cfginfo['drypcmin'] = np.float(config.get(procname,'drypcmin'))
+                cfginfo['drypcmin'] = float(config.get(procname,'drypcmin'))
         if config.has_option(procname,'drypcmax'):
             if config.get(procname,'drypcmax').lower() != 'none':
-                cfginfo['drypcmax'] = np.float(config.get(procname,'drypcmax'))
+                cfginfo['drypcmax'] = float(config.get(procname,'drypcmax'))
         if config.has_option(procname,'name'):
             cfginfo['name'] = config.get(procname,'name')
         if config.has_option(procname,'label'):
@@ -254,16 +253,16 @@ def readConfig(procname, cfgfile):
             cfginfo['bathyfile'] = config.get(procname,'bathyfile')
         if config.has_option(procname,'mindepth'):
             if config.get(procname,'mindepth').lower() != 'none':
-                cfginfo['mindepth'] = np.float(config.get(procname,'mindepth'))
+                cfginfo['mindepth'] = float(config.get(procname,'mindepth'))
         if config.has_option(procname,'drydepthlim'):
             if config.get(procname,'drydepthlim').lower() != 'none':
-                cfginfo['drydepthlim'] = np.float(config.get(procname,'drydepthlim'))
+                cfginfo['drydepthlim'] = float(config.get(procname,'drydepthlim'))
         if config.has_option(procname,'drypcmin'):
             if config.get(procname,'drypcmin').lower() != 'none':
-                cfginfo['drypcmin'] = np.float(config.get(procname,'drypcmin'))
+                cfginfo['drypcmin'] = float(config.get(procname,'drypcmin'))
         if config.has_option(procname,'drypcmax'):
             if config.get(procname,'drypcmax').lower() != 'none':
-                cfginfo['drypcmax'] = np.float(config.get(procname,'drypcmax'))
+                cfginfo['drypcmax'] = float(config.get(procname,'drypcmax'))
         if config.has_option(procname,'name'):
             cfginfo['name'] = config.get(procname,'name')
         if config.has_option(procname,'label'):
@@ -328,7 +327,7 @@ def readConfig(procname, cfgfile):
             cfginfo['writedir'] = config.get(procname,'writedir')
         if config.has_option(procname,'mindepth'):
             if config.get(procname,'mindepth').lower() != 'none':
-                cfginfo['mindepth'] = np.float(config.get(procname,'mindepth'))
+                cfginfo['mindepth'] = float(config.get(procname,'mindepth'))
         if config.has_option(procname,'writemindepth'):
             if config.get(procname,'writemindepth').lower() == 'true':
                 cfginfo['writemindepth'] = True
@@ -336,7 +335,7 @@ def readConfig(procname, cfgfile):
             if config.get(procname,'arctic').lower() == 'true':
                 cfginfo['arctic'] = True
         if config.has_option(procname,'arclat'):
-            cfginfo['arclat'] = np.float(config.get(procname,'arclat'))
+            cfginfo['arclat'] = float(config.get(procname,'arclat'))
 
     # cell mark actions
     marklist = ['markmulti','markdepths','markregion','marklandpc','unmark']

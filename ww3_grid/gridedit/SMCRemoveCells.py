@@ -14,7 +14,7 @@ def readEditKML(kmlfile):
         chktxt = txtdata[lp].split(':')
         if len(chktxt)>1 and chktxt[0].strip()=='X-Y cell number':        
             xystrs = chktxt[1].split(',') 
-            xyvals.append([np.int(xystrs[0]),np.int(xystrs[1])])
+            xyvals.append([int(xystrs[0]),int(xystrs[1])])
 
     return xyvals
 
@@ -41,19 +41,19 @@ def editSMCTxt(smccellsfile, xyvals, obstrfile=None):
     tmptxt = txtdata[0].split()
     gridnums = []
     for lp in range(len(tmptxt)):
-        gridnums.append(np.int(tmptxt[lp]))
+        gridnums.append(int(tmptxt[lp]))
     cellsvals  = []
     obstrvals = []
     for lp in range(1,len(txtdata)):
         tmptxt = txtdata[lp].split()
-        chkxy = [np.int(tmptxt[0]),np.int(tmptxt[1])]
+        chkxy = [int(tmptxt[0]),int(tmptxt[1])]
         if chkxy not in xyvals:
             cellsvals.append(txtdata[lp])
             if obstrfile is not None:
                 obstrvals.append(obsdata[lp])
         else:
             gridnums[0] = gridnums[0] - 1
-            sclind = np.int(np.log2(np.int(tmptxt[3]))) + 1
+            sclind = int(np.log2(int(tmptxt[3]))) + 1
             gridnums[sclind] = gridnums[sclind] - 1
 
     print('Writing to '+cellsedit)

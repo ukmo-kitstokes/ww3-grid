@@ -1,7 +1,5 @@
 #!/usr/bin env python
 
-import numpy as np
-
 def createBdycln(smccellsfile, bpfile, outdir='.'):
     '''Generate a boundary point index file from cell and boundary point lists'''
 
@@ -19,16 +17,16 @@ def createBdycln(smccellsfile, bpfile, outdir='.'):
     bplist = []
     for lp in range(len(bpdata)):
         bpsplit = bpdata[lp].split()
-        bplist.append([np.int(bpsplit[0]), np.int(bpsplit[1]),
-                        np.int(bpsplit[2]), np.int(bpsplit[3])])
+        bplist.append([int(bpsplit[0]), int(bpsplit[1]),
+                        int(bpsplit[2]), int(bpsplit[3])])
 
     print('Checking for matching points and writing boundary cell indices')
     print('Writing results out to %s' %bpindfile)
     with open(bpindfile, 'w') as outp:
         for lp in range(1,len(smcdata)):
             clsplit = smcdata[lp].split()
-            chkcell = [np.int(clsplit[0]), np.int(clsplit[1]),
-                        np.int(clsplit[2]), np.int(clsplit[3])]
+            chkcell = [int(clsplit[0]), int(clsplit[1]),
+                        int(clsplit[2]), int(clsplit[3])]
             if chkcell in bplist:
                 print('Found boundary point at index %d' %lp)
                 outp.write(' %d\n' %lp)

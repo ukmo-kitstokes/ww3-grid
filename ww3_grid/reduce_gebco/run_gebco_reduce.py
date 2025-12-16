@@ -42,7 +42,6 @@
 #==================================================================================
 
 import matplotlib.pyplot as plt
-import numpy as np
 import configparser as cfg
 import sys
 
@@ -70,17 +69,17 @@ def readConfig(action, cfgfile):
         try:
             config.read(cfgfile)
             if config.has_option(action,'scalefac'):
-                cfginfo['scalefac'] = np.int(config.get(action,'scalefac'))
+                cfginfo['scalefac'] = int(config.get(action,'scalefac'))
             if config.has_option(action,'depthmin'):
-                cfginfo['depthmin'] = np.float(config.get(action,'depthmin'))
+                cfginfo['depthmin'] = float(config.get(action,'depthmin'))
             if config.has_option(action,'region'):
                 if config.get(action,'region').lower() != 'none':
                     cfginfo['region'] = config.get(action,'region')
             if config.has_option(action,'extents'):
                 if config.get(action,'extents').lower() != 'none':
                     extentstr = config.get(action,'extents').split(',')
-                    cfginfo['extents'] = [np.float(extentstr[0]), np.float(extentstr[1]),
-                                          np.float(extentstr[2]), np.float(extentstr[3])]
+                    cfginfo['extents'] = [float(extentstr[0]), float(extentstr[1]),
+                                          float(extentstr[2]), float(extentstr[3])]
             if config.has_option(action,'pltchk'):
                 if config.get(action,'pltchk').lower() == 'false':
                     cfginfo['pltchk'] = False
@@ -111,19 +110,19 @@ def readConfig(action, cfgfile):
         try:
             config.read(cfgfile)
             if config.has_option(action,'dx'):
-                cfginfo['dx'] = np.float(config.get(action,'dx'))
+                cfginfo['dx'] = float(config.get(action,'dx'))
             if config.has_option(action,'dy'):
-                cfginfo['dy'] = np.float(config.get(action,'dy'))
+                cfginfo['dy'] = float(config.get(action,'dy'))
             if config.has_option(action,'depthmin'):
-                cfginfo['depthmin'] = np.float(config.get(action,'depthmin'))
+                cfginfo['depthmin'] = float(config.get(action,'depthmin'))
             if config.has_option(action,'region'):
                 if config.get(action,'region').lower() != 'none':
                     cfginfo['region'] = config.get(action,'region')
             if config.has_option(action,'extents'):
                 if config.get(action,'extents').lower() != 'none':
                     extentstr = config.get(action,'extents').split(',')
-                    cfginfo['extents'] = [np.float(extentstr[0]), np.float(extentstr[1]),
-                                          np.float(extentstr[2]), np.float(extentstr[3])]
+                    cfginfo['extents'] = [float(extentstr[0]), float(extentstr[1]),
+                                          float(extentstr[2]), float(extentstr[3])]
             if config.has_option(action,'pltchk'):
                 if config.get(action,'pltchk').lower() == 'false':
                     cfginfo['pltchk'] = False
@@ -151,7 +150,7 @@ def readConfig(action, cfgfile):
         try:
             config.read(cfgfile)
             if config.has_option(action,'depthmin'):
-                cfginfo['depthmin'] = np.float(config.get(action,'depthmin'))
+                cfginfo['depthmin'] = float(config.get(action,'depthmin'))
             if config.has_option(action,'pltchk'):
                 if config.get(action,'pltchk').lower() == 'false':
                     cfginfo['pltchk'] = False
@@ -161,7 +160,7 @@ def readConfig(action, cfgfile):
                 cfginfo['datadir'] = config.get(action,'datadir')
             if config.has_option(action,'removesmall'):
                 if config.get(action,'removesmall').lower() != 'none':
-                    cfginfo['removesmall'] = np.int(config.get(action,'removesmall'))
+                    cfginfo['removesmall'] = int(config.get(action,'removesmall'))
             if config.has_option(action,'caspianonly'):
                 if config.get(action,'caspianonly').lower() == 'true':
                     cfginfo['caspianonly'] = True
@@ -182,9 +181,9 @@ def readConfig(action, cfgfile):
         try:
             config.read(cfgfile)
             if config.has_option(action,'depthmin'):
-                cfginfo['depthmin'] = np.float(config.get(action,'depthmin'))
+                cfginfo['depthmin'] = float(config.get(action,'depthmin'))
             if config.has_option(action,'depthmax'):
-                cfginfo['depthmax'] = np.float(config.get(action,'depthmax'))
+                cfginfo['depthmax'] = float(config.get(action,'depthmax'))
             if config.has_option(action,'ncfile'):
                 cfginfo['ncfile'] = config.get(action,'ncfile')
             if config.has_option(action,'datadir'):

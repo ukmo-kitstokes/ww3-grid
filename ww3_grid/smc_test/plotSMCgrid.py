@@ -116,7 +116,7 @@ def readcell(celfiles):
             headrs.append( hdlin )
             cel = np.vstack( (cel, celin) )
         
-    return headrs, cel.astype(np.int)
+    return headrs, cel.astype(int)
 
 
 def readtext(textfile, skiprows=[0]):
@@ -360,15 +360,15 @@ def scale_depth( ncstr=0, nclrm=136 ):
     # usage:    depth, factr, cstar, marks, ckeys = scale_depth( nclrm=131 )
     #
     # Bathymetry depth (positive) will need to be converted by
-    #    ndeps=np.rint( (cstar - np.log10(depth))*factr ).astype(np.int)
+    #    ndeps=np.rint( (cstar - np.log10(depth))*factr ).astype(int)
     # to be consistent with the color key. 
     #
     """
 
-    depth=np.array([10000,1000,100,10,0,-10], dtype=np.int)
+    depth=np.array([10000,1000,100,10,0,-10], dtype=int)
     cstar=np.log10(depth[0]+1000.0)
     factr=(nclrm - 1)/cstar
-    marks= ncstr + np.rint( (cstar - np.log10(depth+11))*factr ).astype(np.int)
+    marks= ncstr + np.rint( (cstar - np.log10(depth+11))*factr ).astype(int)
     #print( nclrm, ' colors with depth marks at ', depth[::-1])
 
     return ( depth, factr, cstar, marks, ncstr, nclrm )
@@ -384,14 +384,14 @@ def scale_swh( ncstr=0, nclrm=256 ):
     # usage:    waveht, factor, residu, marks, ckeys = scale_swh( nclrm=colrs.N )
     #
     # For consistency wave height should be converted by
-    #   nswh=np.rint( factor*np.log(waveht+residu) ).astype(np.int)
+    #   nswh=np.rint( factor*np.log(waveht+residu) ).astype(int)
     #
     """
 
-    waveht=np.array([0,1,2,4,8,16,32], dtype=np.int)
+    waveht=np.array([0,1,2,4,8,16,32], dtype=int)
     factor=(nclrm - 2)/np.log(35.0)
     residu=np.exp(5.0/factor)
-    marks=ncstr + np.rint( factor*np.log(waveht+residu) ).astype(np.int)
+    marks=ncstr + np.rint( factor*np.log(waveht+residu) ).astype(int)
     print( ncstr, nclrm, ' colors with waveheight marks at ', waveht[:] )
 
     return ( waveht, factor, residu, marks, ncstr, nclrm )
@@ -502,11 +502,11 @@ def smcglobl(cel, nvrts, ncels, svrts, scels, colrs, config, Arctic=None,
 
     ##  Cell color is decided by its depth value, dry cells use default 0 color.
     nc = cel.shape[0]
-    ndeps = np.zeros( (nc), dtype=np.int )
+    ndeps = np.zeros( (nc), dtype=int )
     for j in range(nc):
         if( cel[j,4] > 0 ):
-            ndeps[j] = ncstr + np.rint( (cstar-np.log10(cel[j,4]))*factr ).astype(np.int)
-    #ndeps = ncstr + np.rint( (cstar-np.log10(cel[:,4]))*factr ).astype(np.int)
+            ndeps[j] = ncstr + np.rint( (cstar-np.log10(cel[j,4]))*factr ).astype(int)
+    #ndeps = ncstr + np.rint( (cstar-np.log10(cel[:,4]))*factr ).astype(int)
 
     if( Arctic is not None ):
         na=int(ncabgm[1])
@@ -571,8 +571,8 @@ def smcglobl(cel, nvrts, ncels, svrts, scels, colrs, config, Arctic=None,
         hdr, buoyll = readtext(buoys)
         nmbu=long(hdr[0])
         buoyids=buoyll[:,0].astype(str)
-        buoylat=buoyll[:,1].astype(np.float)
-        buoylon=buoyll[:,2].astype(np.float)
+        buoylat=buoyll[:,1].astype(float)
+        buoylon=buoyll[:,2].astype(float)
 
         #; Convert slat slon to elat elon with given new pole
         elat,elon,sxc,syc = steromap(buoylat,buoylon,plat,plon,Pangl=pangle)
@@ -701,11 +701,11 @@ def smclocal(cel, verts, ncels, colrs, config, Arctic=None,
 
     # Cell color is decided by its depth value.
     nc = cel.shape[0]
-    ndeps = np.zeros( (nc), dtype=np.int )
+    ndeps = np.zeros( (nc), dtype=int )
     for j in range(nc):
         if( cel[j,4] > -11 ): 
-            ndeps[j] = ncstr + np.rint( (cstar-np.log10(cel[j,4]+11))*factr ).astype(np.int)
-    #ndeps = ncstr + np.rint( (cstar-np.log10(cel[:,4]))*factr ).astype(np.int)
+            ndeps[j] = ncstr + np.rint( (cstar-np.log10(cel[j,4]+11))*factr ).astype(int)
+    #ndeps = ncstr + np.rint( (cstar-np.log10(cel[:,4]))*factr ).astype(int)
 
     if( Arctic is not None ):
         na=int(ncabgm[1])
@@ -799,8 +799,8 @@ def smclocal(cel, verts, ncels, colrs, config, Arctic=None,
         hdr, buoyll = readtext(buoys)
         nmbu=int(hdr[0])
         buoyids=buoyll[:,0].astype(str)
-        buoylat=buoyll[:,1].astype(np.float)
-        buoylon=buoyll[:,2].astype(np.float)
+        buoylat=buoyll[:,1].astype(float)
+        buoylon=buoyll[:,2].astype(float)
 
         # Convert slat slon to elat elon with given new pole
         elat,elon,sxc,syc = steromap(buoylat,buoylon,plat,plon,Pangl=pangle)
@@ -890,7 +890,7 @@ def swhglobl(swhs, nvrts, ncels, svrts, scels, colrs, config,
 
         # Convert swhs with logarithm scale.
         icnf = np.rint( factor*np.log(swhs+residu) )
-        nswh = np.array( icnf, dtype=np.int )
+        nswh = np.array( icnf, dtype=int )
 
         print (" Drawing "+psfile)
         # Set up first subplot and axis for northern hemisphere

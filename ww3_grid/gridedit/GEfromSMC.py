@@ -229,13 +229,13 @@ def ReadSMCTxt(smccellsfile,nrlv,jshift,dlon,dlat,slon,slat,rotated=False,rlon=0
         obstrpc = np.empty( len(txtdata)-1 )
 
     for lp in range(1,len(txtdata)):
-        xy[lp-1,0] = np.float(txtdata[lp].split()[0])
-        xy[lp-1,1] = np.float(txtdata[lp].split()[1])
-        xlevel[lp-1] = np.float(txtdata[lp].split()[2])
-        ylevel[lp-1] = np.float(txtdata[lp].split()[3])
-        depth[lp-1] = np.float(txtdata[lp].split()[4])
+        xy[lp-1,0] = float(txtdata[lp].split()[0])
+        xy[lp-1,1] = float(txtdata[lp].split()[1])
+        xlevel[lp-1] = float(txtdata[lp].split()[2])
+        ylevel[lp-1] = float(txtdata[lp].split()[3])
+        depth[lp-1] = float(txtdata[lp].split()[4])
         if obstr:
-           obstrpc[lp-1] = np.float(obsdata[lp])
+           obstrpc[lp-1] = float(obsdata[lp])
 
         # lat lon calculations are based on the 0,0 cell being at slat, slon
         # dlon and dlat are assumed to be prescribed at the coarsest cell resolution

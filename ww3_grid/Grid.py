@@ -139,12 +139,12 @@ class NC2SMC(object):
         if "Rotated" in self.grid:
             self.rotated = self.grid.get("Rotated", False)
             if self.rotated:
-                self.rlat = np.float(self.grid["rlat"])
-                self.rlon = np.float(self.grid["rlon"])
-                self.ingrid_lllon = np.float(self.grid["lllon"])
-                self.ingrid_lllat = np.float(self.grid["lllat"])
-                self.dx = np.float(self.grid["dx"])
-                self.dy = np.float(self.grid["dy"])
+                self.rlat = float(self.grid["rlat"])
+                self.rlon = float(self.grid["rlon"])
+                self.ingrid_lllon = float(self.grid["lllon"])
+                self.ingrid_lllat = float(self.grid["lllat"])
+                self.dx = float(self.grid["dx"])
+                self.dy = float(self.grid["dy"])
 
         self.logger.info("==============================================")
         self.logger.info("Creating SMC Grid")
@@ -159,29 +159,29 @@ class NC2SMC(object):
         if "llx" in self.grid and "lllon" in self.grid:
             raise Exception("Can only respect llx or lllon, remove one from config")
         if "llx" in self.grid:
-            self.llx = np.int(self.grid["llx"])
+            self.llx = int(self.grid["llx"])
         else:
             self.llx = 0
         if "lly" in self.grid and "lllat" in self.grid:
             raise Exception("Can only respect lly or llat, remove one from config")
         if "lly" in self.grid:
-            self.lly = np.int(self.grid["lly"])
+            self.lly = int(self.grid["lly"])
         else:
             self.lly = 0
         if "urx" in self.grid and "urlon" in self.grid:
             raise Exception("Can only respect urx or urlon, remove one from config")
         if "urx" in self.grid:
-            self.urx = np.int(self.grid["urx"]) + 1
+            self.urx = int(self.grid["urx"]) + 1
         else:
             self.urx = None
         if "ury" in self.grid and "urlat" in self.grid:
             raise Exception("Can only respect ury or urlat, remove one from config")
         if "ury" in self.grid:
-            self.ury = np.int(self.grid["ury"]) + 1
+            self.ury = int(self.grid["ury"]) + 1
         else:
             self.ury = None
         if "zoom" in self.grid:
-            self.zoom = np.int(self.grid["zoom"])
+            self.zoom = int(self.grid["zoom"])
         else:
             self.zoom = False
         self.polygon_check = self.grid.get("polygon_check", False)
@@ -190,7 +190,7 @@ class NC2SMC(object):
         self.xname = self.conventions["xname"]
         self.yname = self.conventions["yname"]
         self.zname = self.conventions["zname"]
-        self.zscale = np.float(
+        self.zscale = float(
             self.conventions["zscale"]
         )  # combined scale and pos-neg depth convention
         self.bathyscale = np.abs(self.zscale)
@@ -199,7 +199,7 @@ class NC2SMC(object):
         ]  # true if bathy variable is x-y array, false if y-x array
 
         if self.smc:
-            self.smctiers = np.int(self.smc["smctiers"])
+            self.smctiers = int(self.smc["smctiers"])
             self.smcscale = 2.0 ** (self.smctiers - 1.0)
 
             # smc output file names and info for WW3Meta
@@ -219,16 +219,16 @@ class NC2SMC(object):
             self.smc_dcheck = False
             if "depthlim" in self.smc:
                 self.smc_dcheck = True
-                self.smc_dlim = np.float(self.smc["depthlim"])
-                self.smc_dvar = np.float(self.smc["depthvar"])
+                self.smc_dlim = float(self.smc["depthlim"])
+                self.smc_dvar = float(self.smc["depthvar"])
 
         # scale factor used for lat-lon dx-dy - best to hardwire this; using
         # 1.0 will remove a lot of confusion in set-up??
         self.latlonscale = 1.0
         self.llscale = 1.0
-        self.depthlim = np.float(self.ww3meta["lsmdepth"])
-        self.moddepthmin = np.float(self.ww3meta["mindepth"])
-        self.blockscale = np.float(self.ww3meta["blockscale"])
+        self.depthlim = float(self.ww3meta["lsmdepth"])
+        self.moddepthmin = float(self.ww3meta["mindepth"])
+        self.blockscale = float(self.ww3meta["blockscale"])
         self.mindepth_switch = self.ww3meta.get("setmindepth", False)
 
         self.bplist = []
@@ -333,8 +333,8 @@ class NC2SMC(object):
                 self.dx = self.lons[self.llx + 1, self.lly] - self.ingrid_lllon
                 self.dy = self.lats[self.llx, self.lly + 1] - self.ingrid_lllat
         # sort out the number of x and y cells to actually use - factor of smcscale
-        self.use_xpts = np.int(self.ingrid_xpts - self.ingrid_xpts % self.smcscale)
-        self.use_ypts = np.int(self.ingrid_ypts - self.ingrid_ypts % self.smcscale)
+        self.use_xpts = int(self.ingrid_xpts - self.ingrid_xpts % self.smcscale)
+        self.use_ypts = int(self.ingrid_ypts - self.ingrid_ypts % self.smcscale)
         self.logger.info(
             "Read in %s xpts; using %s xpts" % (self.ingrid_xpts, self.use_xpts)
         )
@@ -474,7 +474,7 @@ class NC2SMC(object):
         Tier up the requested region
         """
         self.logger.info("Analysing tiers")
-        self.smcscli = np.int(self.smcscale) * 2
+        self.smcscli = int(self.smcscale) * 2
         self._adjacent_land_tier(1)
         self._depth_tier(2)
         for ii in range(3, self.smctiers + 1):
@@ -657,7 +657,7 @@ class NC2SMC(object):
                     lpy:lpy + self.smcscli, lpx:lpx + self.smcscli
                 ] = self.smctiers
                 bcy = self.lllat
-                bcx = self.lllon + np.float(lpx) * self.dx
+                bcx = self.lllon + float(lpx) * self.dx
                 if [bcx, bcy] not in self.bplist:
                     self.bplist.append([bcx, bcy])
         lpy = self.ny
@@ -672,7 +672,7 @@ class NC2SMC(object):
                     lpy - self.smcscli:lpy, lpx:lpx + self.smcscli
                 ] = self.smctiers
                 bcy = self.urlat
-                bcx = self.lllon + np.float(lpx) * self.dx
+                bcx = self.lllon + float(lpx) * self.dx
                 if [bcx, bcy] not in self.bplist:
                     self.bplist.append([bcx, bcy])
         lpx = 0
@@ -686,7 +686,7 @@ class NC2SMC(object):
                 self.writemask[
                     lpy:lpy + self.smcscli, lpx:lpx + self.smcscli
                 ] = self.smctiers
-                bcy = self.lllat + np.float(lpy) * self.dy
+                bcy = self.lllat + float(lpy) * self.dy
                 bcx = self.lllon
                 if [bcx, bcy] not in self.bplist:
                     self.bplist.append([bcx, bcy])
@@ -701,7 +701,7 @@ class NC2SMC(object):
                 self.writemask[
                     lpy:lpy + self.smcscli, lpx - self.smcscli:lpx
                 ] = self.smctiers
-                bcy = self.lllat + np.float(lpy) * self.dy
+                bcy = self.lllat + float(lpy) * self.dy
                 bcx = self.urlon
                 if [bcx, bcy] not in self.bplist:
                     self.bplist.append([bcx, bcy])
@@ -910,7 +910,7 @@ class NC2SMC(object):
         )  # values for grid_def file - based on largest smc cell size
 
         # calculate limits on CFL and 2nd order swell age - based on largest smc cell size
-        # maxlat  = (self.lly / self.llscale) + np.float(self.ny) * (self.dy / self.latlonscale)
+        # maxlat  = (self.lly / self.llscale) + float(self.ny) * (self.dy / self.latlonscale)
         ury = (
             self.ury or self.lat.shape[0] - 1
         )  # TODO Fix this to work with xyorder options
@@ -1018,8 +1018,8 @@ class NC2SMC(object):
         # write grid data to grid_def file
         # note grid_def parameters for pre-procesing are defined by the largest cell size
         # and use a largest cell centre for the sw corner
-        nxdef = np.int(self.nx / self.smcscale)
-        nydef = np.int(self.ny / self.smcscale)
+        nxdef = int(self.nx / self.smcscale)
+        nydef = int(self.ny / self.smcscale)
         self.logger.info(
             "Writing grid_def metadata to " + self.workdir + "/" + self.WW3GDef
         )

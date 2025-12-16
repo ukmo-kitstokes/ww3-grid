@@ -309,8 +309,8 @@ def reduceGrid(hiresfile, scalefac=6, depthmin=0.0, cutout=None):
     d = nc.Dataset(hiresfile)
     nlats = d.dimensions['lat'].size
     nlons = d.dimensions['lon'].size
-    dlat = 180.0 / np.float(nlats)
-    dlon = 360.0 / np.float(nlons)
+    dlat = 180.0 / float(nlats)
+    dlon = 360.0 / float(nlons)
 
     tilemaxx = 10800
     tilemaxy = 5400
@@ -322,16 +322,16 @@ def reduceGrid(hiresfile, scalefac=6, depthmin=0.0, cutout=None):
     else:
         if cutout[0] > 180.0: cutout[0] = cutout[0]-360.0
         if cutout[2] > 180.0: cutout[0] = cutout[0]-360.0
-        offsx = np.int(np.floor((cutout[0]+180.0)/dlon))-1
-        offsy = np.int(np.floor((cutout[1]+90.0)/dlat))-1
-        dimx = np.int(np.ceil((cutout[2]-cutout[0])/dlon))
-        dimx = np.int((np.ceil(dimx/scalefac)+1)*scalefac)
-        dimy = np.int(np.ceil((cutout[3]-cutout[1])/dlat))
-        dimy = np.int((np.ceil(dimy/scalefac)+1)*scalefac)
+        offsx = int(np.floor((cutout[0]+180.0)/dlon))-1
+        offsy = int(np.floor((cutout[1]+90.0)/dlat))-1
+        dimx = int(np.ceil((cutout[2]-cutout[0])/dlon))
+        dimx = int((np.ceil(dimx/scalefac)+1)*scalefac)
+        dimy = int(np.ceil((cutout[3]-cutout[1])/dlat))
+        dimy = int((np.ceil(dimy/scalefac)+1)*scalefac)
 
     # set the output arrays for reduced grid
-    newy = np.int(dimy/scalefac)
-    newx = np.int(dimx/scalefac)
+    newy = int(dimy/scalefac)
+    newx = int(dimx/scalefac)
     depout = np.zeros([newy, newx])
     mskout = np.zeros([newy, newx])
     latout = np.zeros(newy)
@@ -342,13 +342,13 @@ def reduceGrid(hiresfile, scalefac=6, depthmin=0.0, cutout=None):
     ioutx = 0
     while ix < offsx+dimx:
         addx = np.min([tilemaxx, offsx+dimx-ix])
-        addoutx = np.int(addx/scalefac)
+        addoutx = int(addx/scalefac)
         iy = offsy
         iouty = 0        
         while iy < offsy+dimy:
             print('[INFO] Working on tile from x:%d, y:%d' %(ix,iy))
             addy = np.min([tilemaxy, offsy+dimy-iy])
-            addouty = np.int(addy/scalefac)
+            addouty = int(addy/scalefac)
             tmpdep = d.variables['elevation'][iy:iy+addy,ix:ix+addx]
             tmpmsk = np.zeros(np.shape(tmpdep))
             tmpmsk[tmpdep > depthmin] = 1.
@@ -406,8 +406,8 @@ def interpGrid(hiresfile, dx=0.5, dy=0.5, depthmin=0.0, cutout=None, loopmethod=
     d = nc.Dataset(hiresfile)
     nlats = d.dimensions['lat'].size
     nlons = d.dimensions['lon'].size
-    dlat = 180.0 / np.float(nlats)
-    dlon = 360.0 / np.float(nlons)
+    dlat = 180.0 / float(nlats)
+    dlon = 360.0 / float(nlons)
 
     tilemaxx = 7200
     tilemaxy = 3600
@@ -425,12 +425,12 @@ def interpGrid(hiresfile, dx=0.5, dy=0.5, depthmin=0.0, cutout=None, loopmethod=
         y0 = cutout[1]
         xl = cutout[2]
         yl = cutout[3]
-        offsx = np.int(np.floor(cutout[0]/dlon))-1
-        offsy = np.int(np.floor(cutout[1]/dlat))-1
+        offsx = int(np.floor(cutout[0]/dlon))-1
+        offsy = int(np.floor(cutout[1]/dlat))-1
 
     # set the output arrays for reduced grid
-    newy = np.int((yl-y0)/dy+1)
-    newx = np.int((xl-x0)/dx+1)
+    newy = int((yl-y0)/dy+1)
+    newx = int((xl-x0)/dx+1)
     depout = np.zeros([newy, newx])
     mskout = np.zeros([newy, newx])
     latout = np.arange(y0, yl+dy/5.0, dy)
@@ -442,7 +442,7 @@ def interpGrid(hiresfile, dx=0.5, dy=0.5, depthmin=0.0, cutout=None, loopmethod=
     while ix < nlons-1:
         addx = np.min([tilemaxx+1, nlons-ix])
         tmplon = d.variables['lon'][ix:ix+addx]
-        addoutx = np.int(np.floor((tmplon[-1] - lonout[ioutx]) / dx))
+        addoutx = int(np.floor((tmplon[-1] - lonout[ioutx]) / dx))
         print('[INFO] Working on tile from x:%d' %ix)
         print('[INFO] GEBCO longitude range: %.8f to %.8f' %(tmplon[0],tmplon[-1]))
         print('[INFO] Number of processed grid cells in x dimension: %d' %addoutx)
@@ -454,7 +454,7 @@ def interpGrid(hiresfile, dx=0.5, dy=0.5, depthmin=0.0, cutout=None, loopmethod=
             print('[INFO] Working on tile from x:%d, y:%d' %(ix,iy))
             addy = np.min([tilemaxy+1, nlons-iy])
             tmplat = d.variables['lat'][iy:iy+addy]
-            addouty = np.int(np.floor((tmplat[-1] - latout[iouty]) / dy))
+            addouty = int(np.floor((tmplat[-1] - latout[iouty]) / dy))
             print('[INFO] GEBCO latitude range: %.8f to %.8f' %(tmplat[0],tmplat[-1]))
             print('[INFO] Number of processed grid cells in y dimension: %d' %addouty)
             print('[INFO] Processed grid latitude range: %.8f to %.8f' 

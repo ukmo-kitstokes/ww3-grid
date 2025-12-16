@@ -445,8 +445,8 @@ def chkAdjxy(ind, cellsbox, altbox=None, nexttier=False):
 def setXYdims(llx, lly, urx, ury, dx, dy):
     """Define regular grid nx,ny based on extents and dx,dy"""
 
-    nx = np.int(np.ceil((urx - llx) / dx))
-    ny = np.int(np.ceil((ury - lly) / dy))
+    nx = int(np.ceil((urx - llx) / dx))
+    ny = int(np.ceil((ury - lly) / dy))
     print('[INFO] Regular grid dimensions nx,ny = %d,%d' %tuple([nx, ny]))
 
     return nx, ny
@@ -509,11 +509,11 @@ def setCellBoundsSMC(smccells, llx, lly, dx, dy):
     cell_bounds = np.zeros([np.shape(smccells)[0], 4])
     ## DEPRECATED: loop to generate xcxells data - final check and remove in issue#3
     #for lp in range(np.shape(smccells)[0]):
-    #    cell_bounds[lp,0] = llx + np.float(smccells[lp,0]) * dx  # sw corner x
-    #    cell_bounds[lp,1] = lly + np.float(smccells[lp,1]) * dy  # sw corner y
-    #    cell_bounds[lp,2] = llx + np.float((smccells[lp,0] + \
+    #    cell_bounds[lp,0] = llx + float(smccells[lp,0]) * dx  # sw corner x
+    #    cell_bounds[lp,1] = lly + float(smccells[lp,1]) * dy  # sw corner y
+    #    cell_bounds[lp,2] = llx + float((smccells[lp,0] + \
     #                         smccells[lp,2])) * dx               # ne corner x
-    #    cell_bounds[lp,3] = lly + np.float((smccells[lp,1] + \
+    #    cell_bounds[lp,3] = lly + float((smccells[lp,1] + \
     #                         smccells[lp,3])) * dy               # ne corner y
     cell_bounds[:,0] = llx + smccells[:,0].astype(float) * dx  # sw corner x
     cell_bounds[:,1] = lly + smccells[:,1].astype(float) * dy  # sw corner y
@@ -534,10 +534,10 @@ def setCellMidsSMC(smccells, llx, lly, dx, dy):
     midcellsy = np.zeros(np.shape(smccells)[0])
     ## DEPRECATED: loop to generate xcxells data - final check and remove in issue#3
     #for lp in range(np.shape(smccells)[0]):
-    #    midcellsx[lp] = llx + (np.float(smccells[lp,0]) + \
-    #                           np.float(smccells[lp,2]) / 2.0) * dx
-    #    midcellsy[lp] = lly + (np.float(smccells[lp,1]) + \
-    #                           np.float(smccells[lp,3]) / 2.0) * dy
+    #    midcellsx[lp] = llx + (float(smccells[lp,0]) + \
+    #                           float(smccells[lp,2]) / 2.0) * dx
+    #    midcellsy[lp] = lly + (float(smccells[lp,1]) + \
+    #                           float(smccells[lp,3]) / 2.0) * dy
     midcellsx[:] = llx + (smccells[:,0].astype(float) + \
                           smccells[:,2].astype(float) / 2.0) * dx
     midcellsy[:] = lly + (smccells[:,1].astype(float) + \
@@ -626,8 +626,8 @@ def fillCells(cell_bounds, rdx, rdy, rdbathy, dlim=0.0, drymin=0.0,
                     plandtmp = pland[inds]
                 if np.size(bathytmp[bathytmp < dlim]) > 0:
                     plandsum = np.sum(plandtmp[bathytmp < dlim])
-                    pcdry = np.float(pcdry) + plandsum
-            pcdry = np.float(pcdry) / np.float(ndepths)
+                    pcdry = float(pcdry) + plandsum
+            pcdry = float(pcdry) / float(ndepths)
             cell_depths[lp,0] = depth
             cell_depths[lp,1] = pcdry
             # mark cells for removal/tiering based on percentage dry
@@ -703,9 +703,9 @@ def smcTier(llx, lly, dx, dy, smccells, cellbounds, celldepths=None):
     new_smc    = np.zeros([ncells*4,4],dtype=int)
     for lp in range(ncells):
         for lpc in range(4):
-            new_smc[lp*4+lpc,0] = smc_tmp[lp,0] * 2 + np.int(np.floor(lpc / 2)) * \
+            new_smc[lp*4+lpc,0] = smc_tmp[lp,0] * 2 + int(np.floor(lpc / 2)) * \
                                   smc_tmp[lp,2]
-            new_smc[lp*4+lpc,1] = smc_tmp[lp,1] * 2 + np.int(np.mod(lpc, 2)) * \
+            new_smc[lp*4+lpc,1] = smc_tmp[lp,1] * 2 + int(np.mod(lpc, 2)) * \
                                   smc_tmp[lp,3]
             new_smc[lp*4+lpc,2] = smc_tmp[lp,2]
             new_smc[lp*4+lpc,3] = smc_tmp[lp,3]
@@ -1211,7 +1211,7 @@ def writeWW3regular(writedepths, writemask, writeblock,
     mlly = lly * llscale
 
     # estimate limits on CFL and 2nd order swell age
-    maxlat  = llx + np.float(ny) * dy
+    maxlat  = llx + float(ny) * dy
     minlon  = 1853.0 * 60.0 * dx * np.cos(np.pi*maxlat/180.0)
     maxcg   = 1.4 * 9.81 * 25.0 / (4.0 * np.pi)
     cflstep = minlon / maxcg
@@ -1336,7 +1336,7 @@ def writeWW3smc(smccells, celldepths, ntiers,
         #  then number of cells in each tier
         outcells = ' %d' %ncells
         for i in range(ntiers):
-            ntcells = np.size(np.where(smccells[:ncells,3]==np.int(2**i)))
+            ntcells = np.size(np.where(smccells[:ncells,3]==int(2**i)))
             outcells = outcells + ' %d' %ntcells
         inp.write(outcells+'\n')
         for i in range(ncells):
@@ -1380,7 +1380,7 @@ def writeWW3smc(smccells, celldepths, ntiers,
         inp.write(outcells+'   1\n')
         for i in range(ncells):
             # write out integer cell land percentages...
-            landpc = np.int(celldepths[i,1]*100.0)
+            landpc = int(celldepths[i,1]*100.0)
             if landpc < 1:
                 landpc = 0
             inp.write(' %2d\n' %landpc)
@@ -1389,7 +1389,7 @@ def writeWW3smc(smccells, celldepths, ntiers,
     # write info to metadata file
 
     # calculate limits on CFL and 2nd order swell age - based on largest smc cell size
-    maxlat  = np.min([np.abs((lly / llscale) + np.float(ny) * (dy / ldscale)), 60.0])
+    maxlat  = np.min([np.abs((lly / llscale) + float(ny) * (dy / ldscale)), 60.0])
     minlon  = 1853.0 * 60.0 * (2.0**(ntiers-1) * dx / ldscale) * np.cos(np.pi*maxlat/180.0)
     maxcg   = 1.4 * 9.81 * 25.0 / (4.0 * np.pi)
     cflstep = minlon / maxcg
@@ -1529,8 +1529,8 @@ def writeWW3smc(smccells, celldepths, ntiers,
         inp.close()
 
     # write grid data to smcGrid.nml file
-    nslat = np.int(np.ceil(ny*2/2))
-    nslon = np.int(np.ceil(nx*2/2))
+    nslat = int(np.ceil(ny*2/2))
+    nslon = int(np.ceil(nx*2/2))
     print('[INFO] Writing SMC metadata to '+smcnml)
     with open(smcnml,'w') as inp:
         inp.write('&GRID_NML\n')

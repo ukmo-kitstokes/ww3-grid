@@ -70,13 +70,13 @@ def readGridnml(Wrkdir='.',fname='smcGrid.nml'):
             rdfile = inp.readlines()
             inp.close()
 
-        gridmeta['nlevs'] = np.int(rdfile[1].split('=')[1])
-        gridmeta['dx'] = np.float(rdfile[4].split('=')[1])
-        gridmeta['dy'] = np.float(rdfile[5].split('=')[1]) 
-        gridmeta['x0'] = np.float(rdfile[6].split('=')[1])
-        gridmeta['y0'] = np.float(rdfile[7].split('=')[1]) 
-        gridmeta['nx'] = np.int(rdfile[3].split('=')[1])
-        gridmeta['ny'] = np.int(rdfile[2].split('=')[1]) 
+        gridmeta['nlevs'] = int(rdfile[1].split('=')[1])
+        gridmeta['dx'] = float(rdfile[4].split('=')[1])
+        gridmeta['dy'] = float(rdfile[5].split('=')[1]) 
+        gridmeta['x0'] = float(rdfile[6].split('=')[1])
+        gridmeta['y0'] = float(rdfile[7].split('=')[1]) 
+        gridmeta['nx'] = int(rdfile[3].split('=')[1])
+        gridmeta['ny'] = int(rdfile[2].split('=')[1]) 
         gridmeta['grdfile'] = rdfile[9].split('=')[1].split("'")[1] 
         # use RUNARCTIC to tell me if I need to load an arctic grid file
         if rdfile[16].split('=')[1].split('.')[1].lower() == 'true':
@@ -222,7 +222,7 @@ def pltProps(Wrkdir, ModlName, Cel_file='ww3Cels.dat',
 
         # Convert time step for output file
         ntsp='NTS = %5d' % (mt)
-        thrs='T = %d hours' % (np.int(cfiles[nn][2:7])-10000) 
+        thrs='T = %d hours' % (int(cfiles[nn][2:7])-10000) 
 
         # Call function to draw the swh plot.
         figfl = Flsdir + '/Hs' + cfiles[nn][2:7] + figtype
